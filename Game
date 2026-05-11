@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chef's Challenge 🍳</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to bottom, #ffe0b2, #fff3e0);
+        text-align: center;
+        padding: 30px;
+        color: #6d4c41;
+    }
+    h1 {
+        color: #ff6f00;
+        font-size: 3em;
+    }
+    button {
+        padding: 10px 20px;
+        margin: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        background-color: #ffcc80;
+        border: none;
+        border-radius: 8px;
+        transition: 0.2s;
+    }
+    button:hover {
+        background-color: #ffa726;
+    }
+    input {
+        padding: 5px;
+        font-size: 16px;
+        width: 220px;
+        border-radius: 5px;
+        border: 1px solid #ffcc80;
+    }
+    #log {
+        margin-top: 20px;
+        min-height: 120px;
+        background-color: #fff8e1;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #ffcc80;
+        text-align: left;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+        overflow-y: auto;
+    }
+</style>
+</head>
+<body>
+
+<h1>Chef's Challenge 🍳</h1>
+<p>Pick a dish to cook!</p>
+
+<div id="dishes">
+    <button onclick="chooseDish('Pasta')">Pasta</button>
+    <button onclick="chooseDish('Salad')">Salad</button>
+    <button onclick="chooseDish('Omelette')">Omelette</button>
+    <button onclick="chooseDish('Sandwich')">Sandwich</button>
+</div>
+
+<div id="ingredient-section" style="display:none; margin-top:20px;">
+    <p>Type ingredients separated by commas:</p>
+    <input type="text" id="ingredientsInput" placeholder="e.g. noodles,tomato sauce,cheese">
+    <button onclick="cookDish()">Cook!</button>
+</div>
+
+<div id="log"></div>
+
+<script>
+const recipes = {
+    "Pasta": ["noodles", "tomato sauce", "cheese"],
+    "Salad": ["lettuce", "tomato", "cucumber", "dressing"],
+    "Omelette": ["eggs", "cheese", "milk"],
+    "Sandwich": ["bread", "cheese", "lettuce", "tomato"]
+};
+
+let chosenDish = '';
+let totalScore = 0;
+
+function chooseDish(dish) {
+    chosenDish = dish;
+    document.getElementById('ingredient-section').style.display = 'block';
+    logMessage(`You chose to cook: ${dish}`);
+}
+
+function cookDish() {
+    const input = document.getElementById('ingredientsInput').value.toLowerCase().replace(/\s+/g, '');
+    const ingredients = input.split(',');
+    const correctIngredients = recipes[chosenDish];
+    let score = 0;
+    
+    logMessage(`Cooking ${chosenDish}...`);
+
+    ingredients.forEach(ingredient => {
+        if (correctIngredients.includes(ingredient)) {
+            score += 1;
+            logMessage(`${ingredient} added! ✅`);
+        } else {
+            logMessage(`${ingredient} doesn't belong here! ❌`);
+        }
+    });
+
+    let dishScore = Math.round((score / correctIngredients.length) * 100);
+    totalScore += dishScore;
+    logMessage(`You scored ${dishScore}% for your ${chosenDish}. Total score: ${totalScore}%`);
+    
+    document.getElementById('ingredientsInput').value = '';
+}
+
+function logMessage(message) {
+    const log = document.getElementById('log');
+    log.innerHTML += `<p>${message}</p>`;
+    log.scrollTop = log.scrollHeight;
+}
+</script>
+
+</body>
+</html>
